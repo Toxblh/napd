@@ -1,0 +1,17 @@
+[Unit]
+Description=App Nap daemon — automatic throttling of background applications
+After=graphical-session.target pipewire.service
+PartOf=graphical-session.target
+Wants=pipewire.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/napd
+Restart=on-failure
+RestartSec=5
+
+Environment=RUST_LOG=info
+Environment=WAYLAND_DISPLAY=wayland-1
+
+[Install]
+WantedBy=graphical-session.target
